@@ -1,0 +1,16 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./data/travel_planner.db
+      - BASIC_AUTH_USERNAME=admin
+      - BASIC_AUTH_PASSWORD=travelplanner2026
+      - CACHE_TTL_SECONDS=86400
+    volumes:
+      - travel_data:/app/data
+    restart: always
+
+volumes:
+  travel_data:
